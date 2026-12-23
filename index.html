@@ -279,7 +279,7 @@ const PL=[
 const plan=()=>PL[S.plan];
 const M={bal:['Лицевой счёт','bal'],mbank:['MBank','mbank'],apple:['Apple Pay','apple'],qr:['Другие банки, QR-код и кошельки','qr'],visa:['••••'+NB+'9876','visa'],card:['Привязать карту','card']};
 const PHONE='+996'+NB+'700'+NB+'•••'+NB+'456';
-const S={scr:'prof',bal:17650,bons:1200,burn:400,sv:'up',o:{},time:'12:00',m:'bal',on:false,tip:false,sum:'1000',plan:0,ri:-1,tariff:'',fresh:null,rec:null,grid:[0,2,4,8,11,12,15,18,19,22]};
+const S={scr:'prof',bal:17650,bons:1000000,burn:400,sv:'up',o:{},time:'12:00',m:'bal',on:false,tip:false,sum:'1000',plan:0,ri:-1,tariff:'',fresh:null,rec:null,grid:[0,2,4,8,11,12,15,18,19,22]};
 S.o.biz=3;
 const sv=()=>SV[S.sv],op=()=>sv().o[S.o[S.sv]||0],price=()=>op()[1];
 const lim=()=>sv().nob?0:Math.min(Math.floor(price()/2),S.bons),used=()=>S.on?lim():0,total=()=>price()-used();
