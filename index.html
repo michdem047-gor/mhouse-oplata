@@ -281,7 +281,9 @@ const PL=[
 {t:'Продвинутый',e:'Pro',c:'#006cd8',rec:true,s:`До 100 объявлений, приоритет в${NB}поиске и${NB}статус ассоциации`,b:'продвинутый',p:[[4500,0,4500],[12000,13500,4000],[21000,27000,3500],[34000,54000,2833]],f:['100 активных объявлений',...B5,'Выше базового в разделе «Компании»',...B9]},
 {t:'Эксперт',e:'Expert',c:'#222',s:`Безлимитные объявления и${NB}ваш бренд на${NB}главной странице MHouse`,b:'эксперт',p:[[8000,0,8000],[22000,24000,7333],[40000,48000,6666],[65000,96000,5416]],f:['Безлимитные активные объявления',...B5,'Выше всех в разделе «Компании»',...B9,`Размещение на главной сайта и${NB}в${NB}приложении`]}];
 const plan=()=>PL[S.plan];
-const M={bal:['Лицевой счёт','bal'],mbank:['MBank','mbank'],apple:['Apple Pay','apple'],qr:['Другие банки, QR-код и кошельки','qr'],visa:['••••'+NB+'9876','visa'],card:['Привязать карту','card']};
+I.bank='<svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.37 2.15 21.37 5.75C21.72 5.89 22 6.31 22 6.68V10C22 10.55 21.55 11 21 11H3C2.45 11 2 10.55 2 10V6.68C2 6.31 2.28 5.89 2.63 5.75L11.63 2.15C11.83 2.07 12.17 2.07 12.37 2.15ZM22 22H2V19C2 18.45 2.45 18 3 18H21C21.55 18 22 18.45 22 19ZM4 18V11M8 18V11M12 18V11M16 18V11M20 18V11M1 22H23"/><circle cx="12" cy="7" r="1.5"/></svg>';
+const ACC='Расчётный счёт в прототипе пока не работает';
+const M={bal:['Лицевой счёт','bal'],mbank:['MBank','mbank'],apple:['Apple Pay','apple'],qr:['Другие банки, QR-код и кошельки','qr'],visa:['••••'+NB+'9876','visa'],card:['Привязать карту','card'],acc:['Расчётный счёт','bank']};
 const PHONE='+996'+NB+'700'+NB+'•••'+NB+'456';
 const S={scr:'prof',bal:17650,bons:1000000,burn:300000,sv:'up',o:{},time:'12:00',m:'bal',on:false,tip:false,sum:'1000',add:0,plan:0,ri:-1,tariff:'',fresh:null,rec:null,grid:[0,2,4,8,11,12,15,18,19,22]};
 S.o.biz=3;
@@ -320,9 +322,9 @@ const row=(k,sub,a='pick')=>`<button class="cell" data-a="${a}" data-v="${k}"><s
 const dim='<button class="dim" data-a="close" aria-label="Закрыть"></button>',home='<div class="home"></div>';
 const kv=(a,b)=>`<div class="kv"><span>${a}</span>${b}</div>`;
 const H={
-methods:()=>dim+`<div class="sheet" role="dialog" aria-label="Способы оплаты"><h3>Способы оплаты</h3><div class="rows">${row('bal','Лицевой счёт')}${row('mbank',PHONE)}${row('apple')}${row('qr')}${row('visa')}${row('card')}</div>${home}</div>`,
-tm:()=>dim+`<div class="sheet" role="dialog" aria-label="Выберите способ пополнения"><h3 style="font-size:18px">Выберите способ пополнения</h3><div class="rows">${row('mbank',PHONE,'tpick')}${row('apple','','tpick')}${row('qr','','tpick')}${row('visa','','tpick')}${row('card','','tpick')}</div>${home}</div>`,
-from:()=>dim+`<div class="sheet" role="dialog" aria-label="Откуда пополнить"><h3>Откуда пополнить ${som(need())}</h3><div class="rows">${row('mbank',PHONE,'fpick')}${row('apple','','fpick')}${row('qr','','fpick')}${row('visa','','fpick')}${row('card','','fpick')}</div>${home}</div>`,
+methods:()=>dim+`<div class="sheet" role="dialog" aria-label="Способы оплаты"><h3>Способы оплаты</h3><div class="rows">${row('bal','Лицевой счёт')}${row('mbank',PHONE)}${row('apple')}${row('qr')}${row('visa')}${row('card')}${row('acc')}</div>${home}</div>`,
+tm:()=>dim+`<div class="sheet" role="dialog" aria-label="Выберите способ пополнения"><h3 style="font-size:18px">Выберите способ пополнения</h3><div class="rows">${row('mbank',PHONE,'tpick')}${row('apple','','tpick')}${row('qr','','tpick')}${row('visa','','tpick')}${row('card','','tpick')}${row('acc','','tpick')}</div>${home}</div>`,
+from:()=>dim+`<div class="sheet" role="dialog" aria-label="Откуда пополнить"><h3>Откуда пополнить ${som(need())}</h3><div class="rows">${row('mbank',PHONE,'fpick')}${row('apple','','fpick')}${row('qr','','fpick')}${row('visa','','fpick')}${row('card','','fpick')}${row('acc','','fpick')}</div>${home}</div>`,
 ex:()=>dim+`<div class="sheet ex" role="dialog" aria-label="Как объявление выглядит в MBank"><h3 class="l">Как объявление выглядит в${NB}MBank</h3><p>«Сервисы» → MHouse</p>${im('ex')}<button class="btn" style="margin-top:14px" data-a="close">Закрыть</button>${home}</div>`,
 proc:()=>`<div class="dim"></div><div class="load" role="status"><b>${S.what||'Проводим оплату'}</b><span class="key">Это займёт несколько секунд</span></div>`,
 done(){const r=S.rec,s=SV[r.k],sub=s.sub||(s.once?'Пост появится в течение 30 минут, пришлём SMS':'');return `<div class="dim"></div><div class="sheet done" role="dialog" aria-label="Оплачено">${I.ok}<h3 ${sub?'style="padding-bottom:2px"':''}>${s.ok||s.n+(s.once?' оплачен':' подключён')}</h3>${sub?`<p class="key" style="text-align:center;margin-bottom:16px">${sub}</p>`:''}<div class="dash">${kv(s.row,`<span>${r.o}</span>`)}${r.b?kv('Списано бонусов',`<span class="sum">${num(r.b)}${NB}Б</span>`):''}${kv('Оплачено',som(r.t))}</div>${r.c?`<div class="dash"><div class="cash"><span>Начислено бонусов</span><span class="sum">+${num(r.c)}${NB}Б</span></div><p class="key" style="font-size:13px;line-height:18px">Бонусы действуют 90 дней</p></div>`:''}<button class="btn" data-a="finish">${s.biz?'Заполнить профиль бизнеса':'В личный кабинет'}</button>${home}</div>`},
@@ -370,15 +372,15 @@ const A={
  mix(){const a=[...Array(24).keys()].sort(()=>Math.random()-.5);S.grid=a.slice(0,10);update()},
  topay(){S.tip=false;S.on=false;S.m='bal';S.add=0;fwd('pay')},
  methods(){open('methods')},sheet(v){open(v)},close,
- pick(v){if(v==='card'){say('Карта уже привязана: Visa •••• 9876');return}S.m=v;update();layer.querySelectorAll('.rows .cell').forEach(c=>c.lastElementChild.outerHTML=c.dataset.v===v?I.tick:'<span></span>');setTimeout(close,160)},
+ pick(v){if(v==='card'){say('Карта уже привязана: Visa •••• 9876');return}if(v==='acc'){say(ACC);return}S.m=v;update();layer.querySelectorAll('.rows .cell').forEach(c=>c.lastElementChild.outerHTML=c.dataset.v===v?I.tick:'<span></span>');setTimeout(close,160)},
  pay(){S.add=0;if(lack()){open('from');return}if(S.m==='qr')waitQr('pay',total());else run('Проводим оплату',paid)},
  finish(){const r=S.rec;close();S.bons+=r.c-r.b;S.burn=Math.max(0,S.burn-r.b);if(S.m==='bal')S.bal+=S.add-r.t;S.add=0;
   if(r.k==='biz'){const d=new Date();d.setMonth(d.getMonth()+TERM[S.o.biz][1]);S.tariff=`Тариф ${plan().t} до ${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;S.fresh=true}
   hist=[];top0=true;setTimeout(()=>{go('prof',-1);S.on=false;setTimeout(()=>S.fresh=null,500)},calm?0:200)},
  top(){S.sum='1000';fwd('top')},sum(v){S.sum=v;update()},
  key(v){S.sum=v==='x'?S.sum.slice(0,-1):(S.sum+v).replace(/^0+/,'').slice(0,6);update()},
- tpick(v){if(v==='card'){say('Карта уже привязана: Visa •••• 9876');return}close();if(v==='qr')setTimeout(()=>waitQr('top',amt()),200);else{S.qs=amt();run('Пополняем баланс',topped)}},
- fpick(v){if(v==='card'){say('Карта уже привязана: Visa •••• 9876');return}const n=need();S.add=n;close();if(v==='qr')setTimeout(()=>waitQr('pay',n),200);else run('Проводим оплату',paid)},
+ tpick(v){if(v==='card'){say('Карта уже привязана: Visa •••• 9876');return}if(v==='acc'){say(ACC);return}close();if(v==='qr')setTimeout(()=>waitQr('top',amt()),200);else{S.qs=amt();run('Пополняем баланс',topped)}},
+ fpick(v){if(v==='card'){say('Карта уже привязана: Visa •••• 9876');return}if(v==='acc'){say(ACC);return}const n=need();S.add=n;close();if(v==='qr')setTimeout(()=>waitQr('pay',n),200);else run('Проводим оплату',paid)},
  qrok(){clearTimeout(qt);if(S.scr!=='qr'||busy)return;hist.pop();go(S.qk==='pay'?'pay':'top',-1);setTimeout(S.qk==='pay'?paid:topped,480)},
  topend(){close();hist=[];top0=true;setTimeout(()=>go('prof',-1),200)}
 };
